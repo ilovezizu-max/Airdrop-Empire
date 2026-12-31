@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #06050b;
+  --bg-obsidian: #0d0a18;
+  --bg-surface: #141024;
+  --bg-elevated: #1c1633;
+  --violet-royal: #8b5cf6;
+  --violet-amethyst: #a855f7;
+  --gold-liquid: #f5c451;
+  --gold-bright: #ffe082;
+  --gold-deep: #c99222;
+  --cyan-electric: #22d3ee;
+  --emerald-signal: #10b981;
+  --magenta-hot: #ec4899;
+  --amber-solar: #f59e0b;
+  --crimson-alert: #f43f5e;
+  --text-primary: #f7f4ff;
+  --text-secondary: #b5aad1;
+  --text-muted: #7b709a;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-void);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 15% -10%, rgba(139, 92, 246, 0.24), transparent 62%),
+    radial-gradient(ellipse 65% 45% at 88% 4%, rgba(245, 196, 81, 0.14), transparent 58%),
+    radial-gradient(ellipse 55% 45% at 50% 98%, rgba(236, 72, 153, 0.11), transparent 60%),
+    linear-gradient(180deg, #07050e 0%, #0b0816 45%, #06050b 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Obsidian-Violet-Gold Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(13, 10, 24, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.65), rgba(245, 196, 81, 0.65));
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 224, 130, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a855f7, #f5c451);
+}
+
+/* Subtle architectural grid backdrop */
+.empire-grid-bg {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 196, 81, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* 3D Luxury Glass Card Surface */
+.empire-card {
+  background: linear-gradient(
+    145deg,
+    rgba(25, 19, 46, 0.88) 0%,
+    rgba(14, 11, 27, 0.94) 55%,
+    rgba(19, 13, 35, 0.92) 100%
+  );
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 224, 130, 0.12),
+    inset 0 -1px 0 rgba(139, 92, 246, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.empire-card-gold {
+  background: linear-gradient(
+    140deg,
+    rgba(38, 26, 66, 0.92) 0%,
+    rgba(16, 12, 30, 0.95) 52%,
+    rgba(42, 30, 14, 0.72) 100%
+  );
+  border: 1px solid rgba(245, 196, 81, 0.36);
+  box-shadow:
+    0 24px 55px -20px rgba(0, 0, 0, 0.92),
+    0 0 40px -15px rgba(139, 92, 246, 0.35),
+    inset 0 1px 0 rgba(255, 224, 130, 0.28);
+  backdrop-filter: blur(22px);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(120deg, #ffe8a3 0%, #f5c451 42%, #e89f24 72%, #fff1c2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.violet-gold-border {
+  position: relative;
+}
+
+.btn-imperial-gold {
+  background: linear-gradient(135deg, #ffe082 0%, #f5c451 45%, #d9951f 100%);
+  color: #0b0714;
+  font-weight: 700;
+  box-shadow:
+    0 10px 26px -8px rgba(245, 196, 81, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-imperial-gold:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 32px -6px rgba(245, 196, 81, 0.78),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.btn-imperial-gold:active {
+  transform: scale(0.97);
+}
+
+.btn-imperial-violet {
+  background: linear-gradient(135deg, #9333ea 0%, #7c3aed 52%, #5b21b6 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  box-shadow:
+    0 10px 26px -8px rgba(139, 92, 246, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-imperial-violet:hover {
+  filter: brightness(1.08);
+}
+
+.btn-imperial-violet:active {
+  transform: scale(0.97);
+}
+
+/* Reactor Animations */
+@keyframes orbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -72px) scale(1.25);
+  }
+}
+
+@keyframes pulseAura {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbitSpin 18s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 26s linear infinite;
+}
+
+.animate-float {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 3.6s ease-in-out infinite;
+}
+
+.animate-float-particle {
+  animation: floatParticle 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbars cleanly on horizontal chip strips while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
