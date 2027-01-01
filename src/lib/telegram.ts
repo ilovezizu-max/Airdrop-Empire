@@ -199,7 +199,7 @@ export async function setWebhook(webhookUrl: string) {
   });
 }
 
-export async function setChatMenuButton(webAppUrl: string, text = "🚀 Open Airdrop Empire") {
+export async function setChatMenuButton(webAppUrl: string, text = "🚀 Open TED TOKEN") {
   return telegramApi<boolean>("setChatMenuButton", {
     menu_button: {
       type: "web_app",
