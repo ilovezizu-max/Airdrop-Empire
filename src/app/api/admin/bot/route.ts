@@ -84,11 +84,8 @@ export async function POST(request: Request) {
 
     // 1. SETUP WEBHOOK + MINI APP MENU BUTTON + BOT COMMANDS
     if (body.action === "setup_webhook") {
-      const origin =
-        body.appUrl?.trim().replace(/\/$/, "") ||
-        (request.headers.get("x-forwarded-host")
-          ? `https://${request.headers.get("x-forwarded-host")}`
-          : "http://localhost:3000");
+      // Always register the verified production Mini App URL, never a temporary E2B/preview host.
+      const origin = "https://airdrop-empire-tau.vercel.app";
 
       const webhookUrl = `${origin}/api/telegram/webhook`;
       const isHttpsPublic = origin.startsWith("https://") && !origin.includes("localhost");
